@@ -1,0 +1,19 @@
+password-hash.js
+  s_b9447854d99876::t_b15f2785d6aa6d 37-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.9",
+  "base_commit_sha": "ab5405f558621d8e910251dd00de3fe04cb08095",
+  "prompts": {},
+  "sessions": {
+    "s_b9447854d99876": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019e4138-ecfd-76b2-a10f-df444f21e6c5",
+        "model": "gpt-5.5"
+      },
+      "human_author": "Ian Bolf <ibolf@raptive.com>"
+    }
+  }
+}
