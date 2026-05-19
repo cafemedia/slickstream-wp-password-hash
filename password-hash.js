@@ -34,11 +34,26 @@ const bcrypt = require('bcryptjs');
 const crypto = require('crypto');
 const cryptoJS = require('crypto-js');
 
-// PHP Javscript ported functions
-const { chr, ord, strpos } = require('locutus/php/strings');
-const { uniqid } = require('locutus/php/misc');
-const { rand } = require('locutus/php/math');
-const { microtime } = require('locutus/php/datetime');
+// Small PHP-style helpers used by the original port.
+const chr = code => String.fromCharCode(code);
+const ord = string => string.charCodeAt(0);
+const strpos = (haystack, needle) => haystack.indexOf(needle);
+const rand = () => Math.floor(Math.random() * 2147483648);
+const microtime = () => {
+    const now = Date.now() / 1000;
+    const seconds = Math.floor(now);
+    const microseconds = now - seconds;
+
+    return `${microseconds.toFixed(8)} ${seconds}`;
+};
+const uniqid = (prefix, moreEntropy) => {
+    const now = Date.now();
+    const seconds = Math.floor(now / 1000).toString(16);
+    const microseconds = ((now % 1000) * 1000).toString(16).padStart(5, '0');
+    const entropy = moreEntropy ? Math.random().toFixed(8).slice(1) : '';
+
+    return `${prefix || ''}${seconds}${microseconds}${entropy}`;
+};
 
 const CRYPT_BLOWFISH = 1;
 const CRYPT_EXT_DES = 2;
